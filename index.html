@@ -1,0 +1,2879 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  NovaCore AI — Premium SaaS Landing Page Template           ║
+  ║  Version: 3.0 | ThemeForest Ready                           ║
+  ║  Stack: HTML5, CSS3, GSAP 3, ScrollTrigger, ScrollTo        ║
+  ║  Fonts: Syne (Display) + DM Sans (Body) via Google Fonts    ║
+  ║  3D: Spline Viewer Web Component                            ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NovaCore AI — Scalable GPU infrastructure for elite engineering teams. Deploy H100 clusters in under 90 seconds." />
+  <meta name="theme-color" content="#050505" />
+  <title>NovaCore AI — Next-Gen GPU Infrastructure</title>
+
+  <!-- ═══ FONTS ═══════════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <!-- ═══ GSAP CORE + PLUGINS ══════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" defer></script>
+
+  <!-- ═══ SPLINE 3D VIEWER ═════════════════════════════════════ -->
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.90/build/spline-viewer.js"></script>
+
+  <style>
+    /* ╔══════════════════════════════════════════════════════════╗
+       ║  TABLE OF CONTENTS                                       ║
+       ║  1.  CSS Custom Properties (Design Tokens)              ║
+       ║  2.  Reset & Base                                        ║
+       ║  3.  Utility Classes                                     ║
+       ║  4.  Loading Screen                                      ║
+       ║  5.  Custom Cursor                                       ║
+       ║  6.  Noise Grain Overlay                                 ║
+       ║  7.  Spline 3D Background                               ║
+       ║  8.  Navigation                                          ║
+       ║  9.  Hero Section                                        ║
+       ║  10. Marquee Strip                                       ║
+       ║  11. Core Features                                       ║
+       ║  12. How It Works                                        ║
+       ║  13. Stats Bar                                           ║
+       ║  14. Detailed Features                                   ║
+       ║  15. Pricing                                             ║
+       ║  16. Testimonials Slider                                 ║
+       ║  17. FAQ Accordion                                       ║
+       ║  18. CTA Section                                         ║
+       ║  19. Footer                                              ║
+       ║  20. Responsive Overrides                                ║
+       ╚══════════════════════════════════════════════════════════╝ */
+
+    /* ─────────────────────────────────────────────────────────
+       1. CSS CUSTOM PROPERTIES
+          Edit these variables to customize the entire template
+       ───────────────────────────────────────────────────────── */
+    :root {
+      /* Core colors */
+      --color-bg:           #050505;
+      --color-surface:      #0c0c0e;
+      --color-surface-2:    #111114;
+      --color-border:       rgba(255, 255, 255, 0.07);
+      --color-border-hover: rgba(0, 229, 255, 0.25);
+
+      /* Text */
+      --color-text:         #f0f0f2;
+      --color-text-dim:     rgba(240, 240, 242, 0.50);
+      --color-text-muted:   rgba(240, 240, 242, 0.25);
+
+      /* Accent */
+      --color-accent:       #00e5ff;
+      --color-accent-dark:  #00b8cc;
+      --color-accent-2:     #7b5cff;
+      --color-accent-2-dark:#5e40e0;
+
+      /* Gradients */
+      --gradient-brand:     linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
+      --gradient-brand-rev: linear-gradient(135deg, var(--color-accent-2) 0%, var(--color-accent) 100%);
+      --gradient-text:      linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
+
+      /* Glass */
+      --glass-bg:           rgba(255, 255, 255, 0.030);
+      --glass-bg-hover:     rgba(255, 255, 255, 0.050);
+      --glass-blur:         22px;
+
+      /* Shadows */
+      --shadow-glow-cyan:   0 0 40px rgba(0, 229, 255, 0.28), 0 0 80px rgba(0, 229, 255, 0.12);
+      --shadow-glow-purple: 0 0 40px rgba(123, 92, 255, 0.28), 0 0 80px rgba(123, 92, 255, 0.10);
+      --shadow-card:        0 8px 40px rgba(0, 0, 0, 0.45);
+
+      /* Typography */
+      --font-display:       'Syne', sans-serif;
+      --font-body:          'DM Sans', sans-serif;
+
+      /* Spacing scale */
+      --space-xs:    8px;
+      --space-sm:    16px;
+      --space-md:    24px;
+      --space-lg:    40px;
+      --space-xl:    64px;
+      --space-2xl:   100px;
+      --space-3xl:   160px;
+
+      /* Border radius */
+      --radius-sm:   10px;
+      --radius-md:   18px;
+      --radius-lg:   24px;
+      --radius-xl:   32px;
+      --radius-full: 999px;
+
+      /* Transitions */
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --duration-sm: 0.2s;
+      --duration-md: 0.35s;
+      --duration-lg: 0.6s;
+
+      /* Layout */
+      --container-max: 1160px;
+      --container-pad: 60px;
+
+      /* Z-index scale */
+      --z-spline:   0;
+      --z-grain:    5;
+      --z-page:     10;
+      --z-nav:      100;
+      --z-cursor:   9000;
+      --z-loader:   9999;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       2. RESET & BASE STYLES
+       ───────────────────────────────────────────────────────── */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth; /* CSS fallback; GSAP ScrollTo takes over in JS */
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+      cursor: none; /* Replaced by custom cursor */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Show default cursor on touch devices */
+    @media (hover: none) {
+      body { cursor: auto; }
+      #cursor, #cursor-ring { display: none; }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      cursor: none;
+    }
+
+    button {
+      cursor: none;
+      font-family: inherit;
+      border: none;
+      background: none;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+
+    ul { list-style: none; }
+
+    /* ─────────────────────────────────────────────────────────
+       3. UTILITY CLASSES
+       ───────────────────────────────────────────────────────── */
+
+    /* Container */
+    .container {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--container-pad);
+    }
+
+    /* Section wrapper */
+    .section {
+      padding-block: var(--space-3xl);
+    }
+
+    /* Section header */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .section-header.center {
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Tag / eyebrow */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.30em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .tag::before {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 1px;
+      background: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    /* Headings */
+    .heading-xl {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(3rem, 9vw, 9.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+
+    .heading-lg {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.4rem, 5vw, 5rem);
+      line-height: 1.00;
+      letter-spacing: -0.022em;
+      text-transform: uppercase;
+    }
+
+    .heading-md {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    /* Gradient text */
+    .text-gradient {
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Body text */
+    .body-lg { font-size: clamp(0.95rem, 1.5vw, 1.1rem); font-weight: 300; color: var(--color-text-dim); line-height: 1.80; }
+    .body-md { font-size: 0.9rem;  font-weight: 300; color: var(--color-text-dim); line-height: 1.80; }
+    .body-sm { font-size: 0.82rem; font-weight: 300; color: var(--color-text-dim); line-height: 1.75; }
+
+    /* Divider */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent 0%, rgba(0,229,255,0.18) 30%, rgba(123,92,255,0.18) 70%, transparent 100%);
+    }
+
+    /* Glass card base */
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      position: relative;
+      overflow: hidden;
+      transition:
+        border-color var(--duration-md) var(--ease-out),
+        box-shadow var(--duration-md) var(--ease-out),
+        background var(--duration-md) var(--ease-out);
+    }
+
+    /* Mouse-glow radial inside glass cards */
+    .glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(0, 229, 255, 0.065) 0%,
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity var(--duration-md) var(--ease-out);
+      pointer-events: none;
+    }
+
+    .glass:hover::before  { opacity: 1; }
+    .glass:hover {
+      border-color: var(--color-border-hover);
+      box-shadow: 0 0 50px rgba(0,229,255,0.06), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    /* Shimmer top edge on hover */
+    .glass::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--duration-lg) var(--ease-out);
+    }
+    .glass:hover::after { transform: scaleX(1); }
+
+    /* Reveal animation initial state */
+    .reveal {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(24px);
+      will-change: transform, opacity, filter;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.83rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border-radius: var(--radius-full);
+      padding: 16px 38px;
+      transition: transform var(--duration-md) var(--ease-out), box-shadow var(--duration-md) var(--ease-out);
+      cursor: none;
+      pointer-events: auto;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .btn-primary {
+      background: var(--gradient-brand);
+      color: var(--color-bg);
+      position: relative;
+      overflow: visible;
+    }
+
+    /* Ambient glow behind primary button */
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-brand);
+      filter: blur(20px);
+      opacity: 0.40;
+      z-index: -1;
+      transition: opacity var(--duration-md) var(--ease-out), filter var(--duration-md) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.025);
+      box-shadow: var(--shadow-glow-cyan);
+    }
+    .btn-primary:hover::before { opacity: 0.85; filter: blur(28px); }
+    .btn-primary:active { transform: translateY(0) scale(0.98); }
+
+    /* Arrow icon inside button */
+    .btn .arrow {
+      display: inline-block;
+      transition: transform var(--duration-md) var(--ease-out);
+    }
+    .btn:hover .arrow { transform: translateX(5px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-text-dim);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .btn-ghost:hover {
+      border-color: rgba(0,229,255,0.35);
+      color: var(--color-text);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm { padding: 12px 26px; font-size: 0.76rem; }
+    .btn-lg { padding: 20px 52px; font-size: 0.9rem; }
+
+    /* ─────────────────────────────────────────────────────────
+       4. LOADING SCREEN
+       ───────────────────────────────────────────────────────── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-loader);
+      background: var(--color-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      transition: opacity 0.8s var(--ease-out), visibility 0.8s var(--ease-out);
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .loader-spinner {
+      width: 52px;
+      height: 52px;
+      border: 1.5px solid rgba(255,255,255,0.07);
+      border-top-color: var(--color-accent);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loader-track {
+      width: 180px;
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .loader-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gradient-brand);
+      border-radius: 1px;
+      transition: width 0.25s ease;
+    }
+
+    .loader-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.30em;
+      color: var(--color-text-muted);
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       5. CUSTOM CURSOR  (hidden on touch devices via media query)
+       ───────────────────────────────────────────────────────── */
+    #cursor {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: var(--z-cursor);
+      transform: translate(-50%, -50%);
+      mix-blend-mode: screen;
+      will-change: left, top;
+      transition: width 0.2s, height 0.2s;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: calc(var(--z-cursor) - 1);
+      transform: translate(-50%, -50%);
+      will-change: left, top;
+      transition: width 0.22s var(--ease-out), height 0.22s var(--ease-out), border-color 0.22s;
+    }
+
+    /* Expand ring on interactive elements */
+    body:has(a:hover) #cursor-ring,
+    body:has(button:hover) #cursor-ring { width: 52px; height: 52px; border-color: rgba(0,229,255,0.6); }
+
+    /* ─────────────────────────────────────────────────────────
+       6. NOISE GRAIN OVERLAY
+       ───────────────────────────────────────────────────────── */
+    #grain {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-grain);
+      pointer-events: none;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       7. SPLINE 3D BACKGROUND
+       ───────────────────────────────────────────────────────── */
+    #spline-bg {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-spline);
+      width: 100%;
+      height: 100%;
+      /* Scale down on mobile to prevent overflow */
+      transform-origin: center center;
+    }
+
+    spline-viewer {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Vignette to blend 3D scene with page content */
+    #spline-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 70% at 50% 45%, transparent 15%, rgba(5,5,5,0.55) 100%),
+        linear-gradient(to bottom, rgba(5,5,5,0.20) 0%, transparent 20%, transparent 72%, rgba(5,5,5,0.96) 100%);
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       8. PAGE SHELL
+          pointer-events: none passes mouse to Spline;
+          re-enabled per interactive child
+       ───────────────────────────────────────────────────────── */
+    #page {
+      position: relative;
+      z-index: var(--z-page);
+      pointer-events: none;
+    }
+
+    #page a,
+    #page button,
+    #page .glass,
+    #page .faq-question,
+    #page .pricing-toggle-btn,
+    #page nav,
+    #page footer { pointer-events: auto; }
+
+    /* ─────────────────────────────────────────────────────────
+       8. NAVIGATION
+       ───────────────────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: var(--z-nav);
+      pointer-events: auto;
+      will-change: transform, background;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px var(--container-pad);
+      max-width: var(--container-max);
+      margin-inline: auto;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(5,5,5,0.45);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.4s var(--ease-out), padding 0.4s var(--ease-out);
+    }
+
+    #nav.scrolled .nav-inner {
+      background: rgba(5,5,5,0.85);
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    /* Logo */
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.10em;
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      flex-shrink: 0;
+      cursor: none;
+    }
+
+    /* Desktop links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--color-text-dim);
+      transition: color var(--duration-sm) var(--ease-out);
+      cursor: none;
+    }
+
+    .nav-links a:hover { color: var(--color-text); }
+
+    /* Nav CTA button */
+    .nav-cta {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 11px 24px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-brand);
+      color: var(--color-bg);
+      position: relative;
+      transition: transform var(--duration-md) var(--ease-out), box-shadow var(--duration-md) var(--ease-out);
+      cursor: none;
+    }
+
+    .nav-cta::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: var(--radius-full);
+      background: var(--gradient-brand);
+      filter: blur(12px);
+      opacity: 0;
+      z-index: -1;
+      transition: opacity var(--duration-md) var(--ease-out);
+    }
+
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,229,255,0.28); }
+    .nav-cta:hover::before { opacity: 0.65; }
+
+    /* Mobile Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 36px;
+      height: 36px;
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      cursor: none;
+      pointer-events: auto;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      height: 1px;
+      background: var(--color-text-dim);
+      border-radius: 1px;
+      transition: transform var(--duration-md) var(--ease-out), opacity var(--duration-md);
+    }
+
+    .nav-hamburger.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      padding: 0 var(--container-pad) var(--space-md);
+      background: rgba(5,5,5,0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--color-border);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s var(--ease-out);
+    }
+
+    .nav-mobile.open { max-height: 400px; }
+
+    .nav-mobile a {
+      display: block;
+      padding: 14px 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--color-text-dim);
+      border-bottom: 1px solid var(--color-border);
+      transition: color var(--duration-sm);
+    }
+
+    .nav-mobile a:last-child { border-bottom: none; }
+    .nav-mobile a:hover { color: var(--color-text); }
+
+    /* ─────────────────────────────────────────────────────────
+       9. HERO SECTION
+       ───────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 40px 80px;
+      gap: var(--space-md);
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      opacity: 0;
+      filter: blur(8px);
+      will-change: opacity, filter;
+    }
+
+    .hero-title {
+      opacity: 0;
+      filter: blur(22px);
+      will-change: opacity, filter;
+      max-width: 900px;
+    }
+
+    .hero-sub {
+      opacity: 0;
+      filter: blur(10px);
+      max-width: 520px;
+      will-change: opacity, filter;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      filter: blur(10px);
+      will-change: opacity, filter;
+    }
+
+    .hero-trust {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      filter: blur(8px);
+      will-change: opacity, filter;
+      margin-top: var(--space-xs);
+    }
+
+    .trust-badge {
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-full);
+      color: var(--color-text-muted);
+      background: rgba(255,255,255,0.025);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--color-text-muted);
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--color-accent), transparent);
+      animation: scrollBob 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollBob {
+      0%, 100% { transform: scaleY(1);   opacity: 0.5; }
+      50%       { transform: scaleY(0.5); opacity: 1;   }
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       10. MARQUEE STRIP
+       ───────────────────────────────────────────────────────── */
+    .marquee-section {
+      overflow: hidden;
+      padding: 26px 0;
+      border-top:    1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      mask-image:         linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 52px;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+
+    @keyframes marqueeScroll { to { transform: translateX(-50%); } }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 52px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.16);
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      opacity: 0.45;
+      flex-shrink: 0;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       11. CORE FEATURES (3-column)
+       ───────────────────────────────────────────────────────── */
+    #features .section-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      padding: 44px 36px;
+      cursor: none;
+    }
+
+    .feature-icon-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: var(--space-md);
+      flex-shrink: 0;
+    }
+
+    .icon-cyan   { background: rgba(0,229,255,0.08);  border: 1px solid rgba(0,229,255,0.15); }
+    .icon-purple { background: rgba(123,92,255,0.08); border: 1px solid rgba(123,92,255,0.18); }
+    .icon-white  { background: rgba(255,255,255,0.04);border: 1px solid rgba(255,255,255,0.09); }
+
+    .card-index {
+      position: absolute;
+      top: 32px;
+      right: 30px;
+      font-size: 0.60rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: rgba(255,255,255,0.09);
+    }
+
+    .feature-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .feature-stat {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.85rem;
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.70rem;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.26);
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       12. HOW IT WORKS
+       ───────────────────────────────────────────────────────── */
+    #how-it-works {
+      background: linear-gradient(to bottom, transparent, rgba(123,92,255,0.022) 50%, transparent);
+    }
+
+    #how-it-works .section-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    /* Horizontal connector */
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 34px;
+      left: calc(50% / 3 + 50% / 3);
+      right: calc(50% / 3);
+      height: 1px;
+      background: linear-gradient(to right, rgba(0,229,255,0.3), rgba(123,92,255,0.3));
+      pointer-events: none;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 var(--space-lg);
+      gap: 20px;
+    }
+
+    .step + .step { border-left: 1px solid var(--color-border); }
+
+    .step-num-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .step-num-ring::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,229,255,0.12);
+    }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.4rem;
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       13. STATS BAR
+       ───────────────────────────────────────────────────────── */
+    #stats { padding-block: var(--space-2xl); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .stat-block {
+      padding: 48px 36px;
+      background: rgba(5,5,5,0.5);
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stat-block:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 3.2vw, 3.2rem);
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.35) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-desc { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--color-text-muted); }
+
+    /* ─────────────────────────────────────────────────────────
+       14. DETAILED FEATURES (2×2 Grid)
+       ───────────────────────────────────────────────────────── */
+    #detailed-features .section-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .df-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+    }
+
+    .df-header-text { display: flex; flex-direction: column; gap: var(--space-sm); }
+
+    .df-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .df-card { padding: 48px 42px; cursor: none; }
+
+    .df-card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: var(--space-md);
+    }
+
+    .df-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .df-card-meta { display: flex; flex-direction: column; gap: 2px; }
+    .df-eyebrow { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-muted); }
+    .df-title { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; letter-spacing: -0.015em; text-transform: uppercase; }
+
+    .df-features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: var(--space-md);
+    }
+
+    .df-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.42);
+      font-weight: 400;
+    }
+
+    .df-feature::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gradient-brand);
+      flex-shrink: 0;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       15. PRICING SECTION
+       ───────────────────────────────────────────────────────── */
+    #pricing {
+      background: linear-gradient(to bottom, transparent, rgba(0,229,255,0.018) 50%, transparent);
+    }
+
+    #pricing .section-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    /* Toggle */
+    .pricing-toggle {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pricing-toggle-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--color-text-dim);
+      transition: color var(--duration-sm);
+    }
+
+    .pricing-toggle-label.active { color: var(--color-text); }
+
+    .toggle-track {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--color-border);
+      cursor: none;
+      pointer-events: auto;
+      transition: background var(--duration-md) var(--ease-out);
+    }
+
+    .toggle-track.yearly { background: rgba(0,229,255,0.15); border-color: rgba(0,229,255,0.3); }
+
+    .toggle-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff, rgba(255,255,255,0.7));
+      transition: transform var(--duration-md) var(--ease-out), background var(--duration-md);
+    }
+
+    .toggle-track.yearly .toggle-thumb {
+      transform: translateX(22px);
+      background: var(--gradient-brand);
+    }
+
+    .toggle-save {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.2);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    /* Pricing grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .pricing-card {
+      padding: 44px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      cursor: none;
+    }
+
+    /* Featured / highlighted tier */
+    .pricing-card.featured {
+      background: rgba(0,229,255,0.04);
+      border-color: rgba(0,229,255,0.22);
+    }
+
+    .pricing-card.featured::after { transform: scaleX(1); } /* always show shimmer */
+
+    .pricing-header { display: flex; flex-direction: column; gap: 8px; }
+    .pricing-tier { font-size: 0.70rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-text-muted); }
+    .pricing-name { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; text-transform: uppercase; letter-spacing: -0.01em; }
+
+    .pricing-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .price-currency { font-size: 1.1rem; font-weight: 600; color: var(--color-text-dim); margin-top: 4px; }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 3.2rem;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .price-period { font-size: 0.82rem; font-weight: 400; color: var(--color-text-muted); }
+    .price-original { font-size: 0.85rem; font-weight: 400; color: var(--color-text-muted); text-decoration: line-through; margin-left: 4px; }
+
+    .pricing-desc { font-size: 0.86rem; font-weight: 300; color: var(--color-text-dim); line-height: 1.75; }
+
+    .pricing-divider { height: 1px; background: var(--color-border); }
+
+    .pricing-features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .pricing-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--color-text-dim);
+      font-weight: 300;
+    }
+
+    .pf-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(0,229,255,0.10);
+      border: 1px solid rgba(0,229,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 0.6rem;
+      color: var(--color-accent);
+    }
+
+    .pricing-card.featured .pf-check {
+      background: rgba(0,229,255,0.15);
+      border-color: rgba(0,229,255,0.35);
+    }
+
+    .pricing-btn { margin-top: auto; width: 100%; justify-content: center; text-align: center; display: flex; }
+
+    /* ─────────────────────────────────────────────────────────
+       16. TESTIMONIALS SLIDER
+       ───────────────────────────────────────────────────────── */
+    #testimonials .section-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .testimonials-slider {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonials-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.55s var(--ease-out);
+      will-change: transform;
+    }
+
+    .testimonial-card {
+      min-width: calc((100% - 40px) / 3);
+      padding: 40px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      flex-shrink: 0;
+      cursor: none;
+    }
+
+    .test-stars {
+      display: flex;
+      gap: 4px;
+    }
+
+    .star-icon {
+      width: 13px;
+      height: 13px;
+    }
+
+    .test-body {
+      font-size: 0.94rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.70);
+      line-height: 1.82;
+      flex: 1;
+    }
+
+    .test-body strong { font-style: normal; font-weight: 600; color: var(--color-text); }
+
+    .test-footer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .test-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--gradient-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--color-bg);
+      flex-shrink: 0;
+    }
+
+    .test-name { font-weight: 600; font-size: 0.88rem; }
+    .test-role { font-size: 0.74rem; font-weight: 300; color: var(--color-text-muted); margin-top: 2px; }
+
+    /* Slider controls */
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .slider-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--glass-bg);
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--color-text-dim);
+      cursor: none;
+      pointer-events: auto;
+      transition: border-color var(--duration-md), color var(--duration-md), background var(--duration-md);
+    }
+
+    .slider-btn:hover { border-color: rgba(0,229,255,0.35); color: var(--color-accent); background: rgba(0,229,255,0.05); }
+
+    .slider-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .slider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      cursor: none;
+      pointer-events: auto;
+      transition: background var(--duration-md), transform var(--duration-md);
+    }
+
+    .slider-dot.active {
+      background: var(--color-accent);
+      transform: scale(1.5);
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       17. FAQ ACCORDION
+       ───────────────────────────────────────────────────────── */
+    #faq { background: linear-gradient(to bottom, transparent, rgba(123,92,255,0.018) 50%, transparent); }
+
+    #faq .section-inner { display: flex; flex-direction: column; gap: var(--space-xl); }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      max-width: 800px;
+      margin-inline: auto;
+      width: 100%;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--color-border);
+      pointer-events: auto;
+    }
+
+    .faq-item:first-child { border-top: 1px solid var(--color-border); }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: 26px 0;
+      cursor: none;
+      pointer-events: auto;
+    }
+
+    .faq-question-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
+      transition: color var(--duration-sm);
+    }
+
+    .faq-item.open .faq-question-text { color: var(--color-accent); }
+
+    .faq-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: var(--color-accent);
+      flex-shrink: 0;
+      transition: transform var(--duration-md) var(--ease-out), background var(--duration-md);
+      will-change: transform;
+    }
+
+    .faq-item.open .faq-icon-btn { transform: rotate(45deg); background: rgba(0,229,255,0.10); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s var(--ease-out);
+    }
+
+    .faq-answer-inner {
+      padding-bottom: 24px;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--color-text-dim);
+      line-height: 1.82;
+      max-width: 680px;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       18. CTA SECTION
+       ───────────────────────────────────────────────────────── */
+    #cta .section-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-lg);
+      position: relative;
+    }
+
+    /* Ambient orb behind CTA */
+    #cta .section-inner::before {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,255,0.055) 0%, rgba(123,92,255,0.03) 45%, transparent 70%);
+      filter: blur(60px);
+      pointer-events: none;
+      animation: ctaOrb 7s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes ctaOrb {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%       { transform: translateY(-22px) scale(1.04); }
+    }
+
+    .cta-title { max-width: 860px; }
+    .cta-sub   { max-width: 460px; }
+
+    .cta-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .cta-note {
+      font-size: 0.74rem;
+      color: var(--color-text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .cta-note a { color: var(--color-accent); opacity: 0.75; pointer-events: auto; cursor: none; transition: opacity var(--duration-sm); }
+    .cta-note a:hover { opacity: 1; }
+
+    /* ─────────────────────────────────────────────────────────
+       19. FOOTER
+       ───────────────────────────────────────────────────────── */
+    footer {
+      pointer-events: auto;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .footer-main {
+      padding: 72px var(--container-pad) 52px;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1.6fr repeat(4, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .footer-brand { display: flex; flex-direction: column; gap: 18px; }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+
+    .footer-tagline { font-size: 0.86rem; font-weight: 300; color: var(--color-text-muted); line-height: 1.72; max-width: 240px; }
+
+    .footer-socials { display: flex; gap: 10px; }
+
+    .footer-social {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--glass-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      cursor: none;
+      transition: border-color var(--duration-md), color var(--duration-md);
+    }
+
+    .footer-social:hover { border-color: rgba(0,229,255,0.3); color: var(--color-accent); }
+
+    .footer-col { display: flex; flex-direction: column; gap: 20px; }
+
+    .footer-col-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-text);
+    }
+
+    .footer-col-links { display: flex; flex-direction: column; gap: 12px; }
+
+    .footer-col-links a {
+      font-size: 0.84rem;
+      font-weight: 300;
+      color: var(--color-text-muted);
+      cursor: none;
+      transition: color var(--duration-sm);
+    }
+
+    .footer-col-links a:hover { color: var(--color-text-dim); }
+
+    .footer-bottom {
+      padding: 22px var(--container-pad);
+      max-width: var(--container-max);
+      margin-inline: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--color-border);
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-size: 0.74rem;
+      color: rgba(255,255,255,0.18);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-legal { display: flex; gap: 24px; }
+
+    .footer-legal a {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.22);
+      letter-spacing: 0.06em;
+      cursor: none;
+      transition: color var(--duration-sm);
+    }
+
+    .footer-legal a:hover { color: rgba(255,255,255,0.5); }
+
+    /* ─────────────────────────────────────────────────────────
+       20. RESPONSIVE — Mobile First Overrides
+       ───────────────────────────────────────────────────────── */
+
+    /* Tablet — 1024px and below */
+    @media (max-width: 1024px) {
+      :root {
+        --container-pad: 40px;
+        --space-3xl: 120px;
+        --space-2xl: 80px;
+      }
+
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .df-grid        { grid-template-columns: 1fr; }
+      .df-header      { flex-direction: column; }
+      .pricing-grid   { grid-template-columns: 1fr; max-width: 440px; }
+      .stats-grid     { grid-template-columns: repeat(2, 1fr); }
+      .footer-main    { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .footer-brand   { grid-column: 1 / -1; }
+
+      .testimonial-card { min-width: calc((100% - 20px) / 2); }
+    }
+
+    /* Mobile — 768px and below */
+    @media (max-width: 768px) {
+      :root {
+        --container-pad: 24px;
+        --space-3xl: 90px;
+        --space-2xl: 64px;
+        --space-xl:  44px;
+      }
+
+      /* Nav: show hamburger, hide desktop links */
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger        { display: flex; }
+      .nav-mobile           { display: flex; }
+
+      /* Hero */
+      #hero { padding: 110px 24px 80px; gap: 20px; }
+
+      /* Features: single column */
+      .features-grid { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
+
+      /* Steps: vertical */
+      .steps-grid { grid-template-columns: 1fr; gap: 44px; }
+      .steps-grid::before { display: none; }
+      .step + .step { border-left: none; border-top: 1px solid var(--color-border); padding-top: 44px; }
+      .step { padding: 0 var(--space-md); }
+
+      /* Stats: 2 columns */
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-block { border-bottom: 1px solid var(--color-border); }
+
+      /* Pricing */
+      .pricing-grid { grid-template-columns: 1fr; max-width: 380px; }
+
+      /* Testimonials: single */
+      .testimonial-card { min-width: 100%; }
+
+      /* Footer */
+      .footer-main   { grid-template-columns: 1fr; padding-top: 48px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      /* Spline: reduce scale on mobile to prevent overflow */
+      #spline-bg { transform: scale(0.7) translateY(-10%); }
+
+      /* Pricing pricing toggle */
+      .pricing-grid.show-yearly .price-monthly { display: none; }
+      .pricing-grid:not(.show-yearly) .price-yearly { display: none; }
+    }
+
+    /* Small mobile — 480px and below */
+    @media (max-width: 480px) {
+      :root { --container-pad: 18px; }
+
+      .hero-actions { flex-direction: column; width: 100%; }
+      .btn { width: 100%; justify-content: center; }
+      .btn-ghost { width: auto; }
+
+      .stats-grid { grid-template-columns: 1fr; }
+      .df-grid    { grid-template-columns: 1fr; }
+
+      .footer-main { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  LOADING SCREEN                          ║
+       ╚══════════════════════════════════════════╝ -->
+  <div id="loader" role="status" aria-label="Loading NovaCore AI">
+    <div class="loader-brand">NovaCore AI</div>
+    <div class="loader-spinner" aria-hidden="true"></div>
+    <div class="loader-track" aria-hidden="true">
+      <div class="loader-fill" id="loaderFill"></div>
+    </div>
+    <div class="loader-label" id="loaderPct">Initializing…</div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  CUSTOM CURSOR  (desktop only)           ║
+       ╚══════════════════════════════════════════╝ -->
+  <div id="cursor"      aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  NOISE GRAIN TEXTURE                     ║
+       ╚══════════════════════════════════════════╝ -->
+  <div id="grain" aria-hidden="true"></div>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  SPLINE 3D BACKGROUND                    ║
+       ╚══════════════════════════════════════════╝ -->
+  <div id="spline-bg" aria-hidden="true">
+    <spline-viewer
+      id="splineViewer"
+      url="https://prod.spline.design/5QBBcOY18syLXTS6/scene.splinecode">
+    </spline-viewer>
+  </div>
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  PAGE UI LAYER                           ║
+       ╚══════════════════════════════════════════╝ -->
+  <div id="page">
+
+    <!-- ══════════════════════════════════════════
+         NAVIGATION
+         ══════════════════════════════════════════ -->
+    <header id="nav" role="banner">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo" aria-label="NovaCore AI Home">NovaCore AI</a>
+
+        <!-- Desktop nav -->
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="#features">Platform</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#testimonials">Customers</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a href="#pricing" class="nav-cta">Get Started</a>
+          <!-- Hamburger (mobile) -->
+          <button class="nav-hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile drawer -->
+      <div class="nav-mobile" id="mobileNav" aria-hidden="true">
+        <a href="#features"     onclick="closeMobileNav()">Platform</a>
+        <a href="#how-it-works" onclick="closeMobileNav()">How It Works</a>
+        <a href="#pricing"      onclick="closeMobileNav()">Pricing</a>
+        <a href="#testimonials" onclick="closeMobileNav()">Customers</a>
+        <a href="#faq"          onclick="closeMobileNav()">FAQ</a>
+        <a href="#cta"          onclick="closeMobileNav()" style="color:var(--color-accent);">Get Started →</a>
+      </div>
+    </header>
+
+    <!-- ══════════════════════════════════════════
+         HERO
+         ══════════════════════════════════════════ -->
+    <main>
+      <section id="hero" aria-labelledby="hero-title">
+
+        <div class="hero-eyebrow">GPU Cloud Infrastructure</div>
+
+        <h1 id="hero-title" class="heading-xl hero-title">
+          Unleash<br/>
+          the <span class="text-gradient">Power</span><br/>
+          of Next&#8209;Gen AI
+        </h1>
+
+        <p class="body-lg hero-sub">
+          Scalable GPU infrastructure for elite engineering teams.<br/>
+          Build, train, and deploy at the speed of thought.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-primary btn-lg">
+            Start Building <span class="arrow">→</span>
+          </a>
+          <a href="#how-it-works" class="btn btn-ghost btn-lg">See How It Works</a>
+        </div>
+
+        <div class="hero-trust">
+          <span class="trust-badge">H100 · A100 · L40S</span>
+          <span class="trust-badge">99.99% Uptime SLA</span>
+          <span class="trust-badge">SOC 2 Type II</span>
+          <span class="trust-badge">HIPAA Eligible</span>
+        </div>
+
+        <div class="scroll-indicator" aria-hidden="true">
+          Scroll<div class="scroll-line"></div>
+        </div>
+
+      </section><!-- /#hero -->
+
+      <!-- ══════════════════════════════════════
+           MARQUEE TICKER
+           ══════════════════════════════════════ -->
+      <div class="marquee-section" aria-hidden="true">
+        <div class="marquee-track">
+          <!-- duplicated for seamless loop -->
+          <div class="marquee-item">Distributed Training    <span class="marquee-dot"></span></div>
+          <div class="marquee-item">Real-Time Inference     <span class="marquee-dot"></span></div>
+          <div class="marquee-item">Auto-Scale Clusters     <span class="marquee-dot"></span></div>
+          <div class="marquee-item">NVLink 4.0 Fabric       <span class="marquee-dot"></span></div>
+          <div class="marquee-item">InfiniBand 400G         <span class="marquee-dot"></span></div>
+          <div class="marquee-item">Spot &amp; On-Demand    <span class="marquee-dot"></span></div>
+          <div class="marquee-item">Multi-Region Failover   <span class="marquee-dot"></span></div>
+          <div class="marquee-item">Zero-Trust Security     <span class="marquee-dot"></span></div>
+          <div class="marquee-item">Distributed Training    <span class="marquee-dot"></span></div>
+          <div class="marquee-item">Real-Time Inference     <span class="marquee-dot"></span></div>
+          <div class="marquee-item">Auto-Scale Clusters     <span class="marquee-dot"></span></div>
+          <div class="marquee-item">NVLink 4.0 Fabric       <span class="marquee-dot"></span></div>
+          <div class="marquee-item">InfiniBand 400G         <span class="marquee-dot"></span></div>
+          <div class="marquee-item">Spot &amp; On-Demand    <span class="marquee-dot"></span></div>
+          <div class="marquee-item">Multi-Region Failover   <span class="marquee-dot"></span></div>
+          <div class="marquee-item">Zero-Trust Security     <span class="marquee-dot"></span></div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════
+           CORE FEATURES
+           ══════════════════════════════════════ -->
+      <section id="features" class="section" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-inner">
+
+            <div class="section-header reveal">
+              <span class="tag">Core Platform</span>
+              <h2 id="features-title" class="heading-lg">Infrastructure<br/>Built for Scale</h2>
+              <p class="body-lg" style="max-width:500px;">From single GPU nodes to 10,000-card clusters — provision, train, and serve with zero-compromise performance.</p>
+            </div>
+
+            <div class="features-grid">
+
+              <!-- Card 1 -->
+              <article class="glass feature-card reveal" data-delay="0">
+                <span class="card-index">01</span>
+                <div class="feature-icon-wrap icon-cyan">⚡</div>
+                <h3 class="feature-title">Hyper-Scale Clusters</h3>
+                <p class="body-md">Spin up from 1 to 10,000+ H100 GPUs in minutes. Our NVLink mesh delivers full bisectional bandwidth across every node — zero bottlenecks, infinite scale.</p>
+                <div class="feature-stat">
+                  <span class="stat-value">10K+</span>
+                  <span class="stat-label">GPUs on-demand</span>
+                </div>
+              </article>
+
+              <!-- Card 2 -->
+              <article class="glass feature-card reveal" data-delay="0.10">
+                <span class="card-index">02</span>
+                <div class="feature-icon-wrap icon-purple">🔬</div>
+                <h3 class="feature-title">0.5ms Latency</h3>
+                <p class="body-md">Colocated inference endpoints with InfiniBand 400G interconnects. Sub-millisecond P99 globally. Serve billions of tokens per second from edge to core.</p>
+                <div class="feature-stat">
+                  <span class="stat-value">0.5ms</span>
+                  <span class="stat-label">P99 Latency</span>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <article class="glass feature-card reveal" data-delay="0.20">
+                <span class="card-index">03</span>
+                <div class="feature-icon-wrap icon-white">🛡</div>
+                <h3 class="feature-title">Enterprise Security</h3>
+                <p class="body-md">Zero-trust architecture, end-to-end encryption, private VPC isolation, and SOC 2 Type II. Your models and data never leave your security perimeter.</p>
+                <div class="feature-stat">
+                  <span class="stat-value">SOC 2</span>
+                  <span class="stat-label">Type II Certified</span>
+                </div>
+              </article>
+
+            </div><!-- /.features-grid -->
+          </div>
+        </div>
+      </section><!-- /#features -->
+
+      <div class="divider"></div>
+
+      <!-- ══════════════════════════════════════
+           HOW IT WORKS
+           ══════════════════════════════════════ -->
+      <section id="how-it-works" class="section" aria-labelledby="hiw-title">
+        <div class="container">
+          <div class="section-inner">
+
+            <div class="section-header center reveal">
+              <span class="tag">Process</span>
+              <h2 id="hiw-title" class="heading-lg">Up &amp; Running in<br/><span class="text-gradient">3 Simple Steps</span></h2>
+              <p class="body-lg" style="max-width:480px;text-align:center;">From signup to your first GPU cluster in under two minutes. No DevOps expertise required.</p>
+            </div>
+
+            <div class="steps-grid">
+
+              <div class="step reveal" data-delay="0">
+                <div class="step-num-ring"><span class="step-num">01</span></div>
+                <div style="font-size:1.7rem;">🔑</div>
+                <h3 class="step-title">Create Your Workspace</h3>
+                <p class="body-md">Sign up, connect your team, and configure your VPC in minutes. SOC 2 compliance and SSO are enabled by default — no security setup needed.</p>
+              </div>
+
+              <div class="step reveal" data-delay="0.12">
+                <div class="step-num-ring"><span class="step-num">02</span></div>
+                <div style="font-size:1.7rem;">⚙️</div>
+                <h3 class="step-title">Deploy Your Cluster</h3>
+                <p class="body-md">Select GPU type, scale, and region via our dashboard or Terraform provider. Clusters provision in under 90 seconds — automatically networked.</p>
+              </div>
+
+              <div class="step reveal" data-delay="0.24">
+                <div class="step-num-ring"><span class="step-num">03</span></div>
+                <div style="font-size:1.7rem;">🚀</div>
+                <h3 class="step-title">Ship at Scale</h3>
+                <p class="body-md">Connect via SSH, Kubernetes, or our SDK. Monitor real-time utilization, set autoscale policies, and start training or serving — instantly.</p>
+              </div>
+
+            </div><!-- /.steps-grid -->
+          </div>
+        </div>
+      </section><!-- /#how-it-works -->
+
+      <div class="divider"></div>
+
+      <!-- ══════════════════════════════════════
+           STATS BAR
+           ══════════════════════════════════════ -->
+      <section id="stats" aria-label="Platform statistics">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-block reveal" data-delay="0">
+              <div class="stat-num">400+</div>
+              <div class="stat-desc">Petaflops Available</div>
+            </div>
+            <div class="stat-block reveal" data-delay="0.08">
+              <div class="stat-num">12</div>
+              <div class="stat-desc">Global Regions</div>
+            </div>
+            <div class="stat-block reveal" data-delay="0.16">
+              <div class="stat-num">99.99%</div>
+              <div class="stat-desc">Uptime SLA</div>
+            </div>
+            <div class="stat-block reveal" data-delay="0.24">
+              <div class="stat-num">&lt;90s</div>
+              <div class="stat-desc">Cluster Deploy Time</div>
+            </div>
+          </div>
+        </div>
+      </section><!-- /#stats -->
+
+      <div class="divider"></div>
+
+      <!-- ══════════════════════════════════════
+           DETAILED FEATURES  (2×2 Grid)
+           ══════════════════════════════════════ -->
+      <section id="detailed-features" class="section" aria-labelledby="df-title">
+        <div class="container">
+          <div class="section-inner">
+
+            <div class="df-header">
+              <div class="df-header-text reveal">
+                <span class="tag">Deep Dive</span>
+                <h2 id="df-title" class="heading-lg">Every Layer,<br/>Engineered for AI</h2>
+              </div>
+              <p class="body-lg reveal" style="max-width:340px;text-align:right;">Purpose-built from silicon to software. Every component designed for maximum throughput and minimum friction.</p>
+            </div>
+
+            <div class="df-grid">
+
+              <!-- DF Card 1 -->
+              <article class="glass df-card reveal" data-delay="0">
+                <div class="df-card-header">
+                  <div class="df-icon-wrap icon-cyan">🌐</div>
+                  <div class="df-card-meta">
+                    <span class="df-eyebrow">Network Layer</span>
+                    <h3 class="df-title">Edge Computing</h3>
+                  </div>
+                </div>
+                <p class="body-md">Deploy inference workloads at 42 global PoPs, co-located with your users. Anycast routing delivers sub-5ms responses for real-time AI applications worldwide.</p>
+                <div class="df-features">
+                  <div class="df-feature">42 global Points of Presence</div>
+                  <div class="df-feature">Anycast routing with GeoDNS failover</div>
+                  <div class="df-feature">CDN-integrated model caching</div>
+                  <div class="df-feature">WebSocket &amp; gRPC streaming</div>
+                </div>
+              </article>
+
+              <!-- DF Card 2 -->
+              <article class="glass df-card reveal" data-delay="0.10">
+                <div class="df-card-header">
+                  <div class="df-icon-wrap icon-purple">🔌</div>
+                  <div class="df-card-meta">
+                    <span class="df-eyebrow">Developer Layer</span>
+                    <h3 class="df-title">Custom API Integration</h3>
+                  </div>
+                </div>
+                <p class="body-md">A unified API surface compatible with OpenAI, HuggingFace, and Triton. Swap in NovaCore with zero code changes. Advanced routing and canary deployments out of the box.</p>
+                <div class="df-features">
+                  <div class="df-feature">OpenAI-compatible REST endpoints</div>
+                  <div class="df-feature">Terraform &amp; Pulumi providers</div>
+                  <div class="df-feature">Webhooks &amp; event streaming</div>
+                  <div class="df-feature">Model versioning &amp; rollback</div>
+                </div>
+              </article>
+
+              <!-- DF Card 3 -->
+              <article class="glass df-card reveal" data-delay="0.20">
+                <div class="df-card-header">
+                  <div class="df-icon-wrap icon-cyan">📊</div>
+                  <div class="df-card-meta">
+                    <span class="df-eyebrow">Observability</span>
+                    <h3 class="df-title">Real-Time Monitoring</h3>
+                  </div>
+                </div>
+                <p class="body-md">Full-stack observability with sub-second metric resolution. Track GPU utilization, memory pressure, token throughput, and cost per inference with native Grafana integration.</p>
+                <div class="df-features">
+                  <div class="df-feature">Prometheus + Grafana dashboards</div>
+                  <div class="df-feature">Per-request cost attribution</div>
+                  <div class="df-feature">Anomaly detection &amp; alerting</div>
+                  <div class="df-feature">Distributed trace sampling</div>
+                </div>
+              </article>
+
+              <!-- DF Card 4 -->
+              <article class="glass df-card reveal" data-delay="0.30">
+                <div class="df-card-header">
+                  <div class="df-icon-wrap icon-white">🔒</div>
+                  <div class="df-card-meta">
+                    <span class="df-eyebrow">Compliance</span>
+                    <h3 class="df-title">Zero-Trust Security</h3>
+                  </div>
+                </div>
+                <p class="body-md">Hardware-isolated enclaves, FIPS 140-2 encryption at rest and in transit, RBAC with fine-grained policies, and automated compliance reporting for HIPAA &amp; GDPR.</p>
+                <div class="df-features">
+                  <div class="df-feature">Hardware-level enclave isolation</div>
+                  <div class="df-feature">HIPAA &amp; GDPR automation</div>
+                  <div class="df-feature">Immutable audit logs</div>
+                  <div class="df-feature">mTLS between all services</div>
+                </div>
+              </article>
+
+            </div><!-- /.df-grid -->
+          </div>
+        </div>
+      </section><!-- /#detailed-features -->
+
+      <div class="divider"></div>
+
+      <!-- ══════════════════════════════════════
+           PRICING
+           ══════════════════════════════════════ -->
+      <section id="pricing" class="section" aria-labelledby="pricing-title">
+        <div class="container">
+          <div class="section-inner">
+
+            <div class="section-header center reveal">
+              <span class="tag">Pricing</span>
+              <h2 id="pricing-title" class="heading-lg">Simple, Transparent<br/>Pricing</h2>
+              <p class="body-lg" style="text-align:center;max-width:460px;">No hidden fees. No lock-in contracts. Pay only for what you use — or commit annually for up to 40% savings.</p>
+            </div>
+
+            <!-- Toggle -->
+            <div class="pricing-toggle reveal" role="group" aria-label="Billing period toggle">
+              <span class="pricing-toggle-label active" id="label-monthly">Monthly</span>
+              <div class="toggle-track" id="billingToggle" role="switch" aria-checked="false" aria-label="Switch to yearly billing" tabindex="0">
+                <div class="toggle-thumb"></div>
+              </div>
+              <span class="pricing-toggle-label" id="label-yearly">Yearly</span>
+              <span class="toggle-save">Save 40%</span>
+            </div>
+
+            <!-- Pricing cards -->
+            <div class="pricing-grid" id="pricingGrid">
+
+              <!-- Starter -->
+              <article class="glass pricing-card reveal" data-delay="0">
+                <div class="pricing-header">
+                  <span class="pricing-tier">Starter</span>
+                  <h3 class="pricing-name">Launch</h3>
+                </div>
+                <div class="pricing-price">
+                  <span class="price-currency">$</span>
+                  <span class="price-amount price-monthly">499</span>
+                  <span class="price-amount price-yearly" style="display:none;">299</span>
+                  <div style="display:flex;flex-direction:column;gap:2px;margin-left:6px;margin-bottom:4px;">
+                    <span class="price-period">/ month</span>
+                    <span class="price-original price-yearly" style="display:none;">$499</span>
+                  </div>
+                </div>
+                <p class="pricing-desc">Everything you need to prototype and validate AI projects with a small team.</p>
+                <div class="pricing-divider"></div>
+                <ul class="pricing-features">
+                  <li class="pricing-feature"><span class="pf-check">✓</span>Up to 8× H100 80GB GPUs</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>1 region, single VPC</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>Standard 10G networking</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>Community support</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>Basic monitoring dashboard</li>
+                </ul>
+                <div class="pricing-btn">
+                  <a href="#" class="btn btn-ghost" style="width:100%;justify-content:center;">Get Started</a>
+                </div>
+              </article>
+
+              <!-- Pro (featured) -->
+              <article class="glass pricing-card featured reveal" data-delay="0.10">
+                <div style="position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--gradient-brand);color:var(--color-bg);font-family:var(--font-display);font-weight:700;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;padding:5px 16px;border-radius:0 0 10px 10px;">Most Popular</div>
+                <div class="pricing-header" style="margin-top:16px;">
+                  <span class="pricing-tier">Professional</span>
+                  <h3 class="pricing-name">Scale</h3>
+                </div>
+                <div class="pricing-price">
+                  <span class="price-currency">$</span>
+                  <span class="price-amount price-monthly">1,899</span>
+                  <span class="price-amount price-yearly" style="display:none;">1,139</span>
+                  <div style="display:flex;flex-direction:column;gap:2px;margin-left:6px;margin-bottom:4px;">
+                    <span class="price-period">/ month</span>
+                    <span class="price-original price-yearly" style="display:none;">$1,899</span>
+                  </div>
+                </div>
+                <p class="pricing-desc">High-throughput clusters for growing AI teams with production workloads.</p>
+                <div class="pricing-divider"></div>
+                <ul class="pricing-features">
+                  <li class="pricing-feature"><span class="pf-check">✓</span>Up to 256× H100 SXM5 GPUs</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>3 regions, multi-VPC</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>InfiniBand 400G interconnect</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>Priority 4-hour support SLA</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>Full observability stack</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>Autoscaling &amp; spot instances</li>
+                </ul>
+                <div class="pricing-btn">
+                  <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;">Start Free Trial <span class="arrow">→</span></a>
+                </div>
+              </article>
+
+              <!-- Enterprise -->
+              <article class="glass pricing-card reveal" data-delay="0.20">
+                <div class="pricing-header">
+                  <span class="pricing-tier">Enterprise</span>
+                  <h3 class="pricing-name">Mission</h3>
+                </div>
+                <div class="pricing-price" style="align-items:center;gap:10px;">
+                  <span class="price-amount" style="font-size:2.2rem;background:var(--gradient-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Custom</span>
+                </div>
+                <p class="pricing-desc">Dedicated infrastructure, custom SLAs, and white-glove onboarding for mission-critical AI.</p>
+                <div class="pricing-divider"></div>
+                <ul class="pricing-features">
+                  <li class="pricing-feature"><span class="pf-check">✓</span>Unlimited GPU capacity</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>Global multi-region deployment</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>Dedicated NVLink fabric</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>24/7 dedicated SRE team</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>HIPAA, GDPR, FedRAMP</li>
+                  <li class="pricing-feature"><span class="pf-check">✓</span>Custom contract &amp; invoicing</li>
+                </ul>
+                <div class="pricing-btn">
+                  <a href="#" class="btn btn-ghost" style="width:100%;justify-content:center;">Talk to Sales</a>
+                </div>
+              </article>
+
+            </div><!-- /.pricing-grid -->
+
+          </div>
+        </div>
+      </section><!-- /#pricing -->
+
+      <div class="divider"></div>
+
+      <!-- ══════════════════════════════════════
+           TESTIMONIALS SLIDER
+           ══════════════════════════════════════ -->
+      <section id="testimonials" class="section" aria-labelledby="testimonials-title">
+        <div class="container">
+          <div class="section-inner">
+
+            <div class="section-header center reveal">
+              <span class="tag">Social Proof</span>
+              <h2 id="testimonials-title" class="heading-lg">Trusted by Teams<br/>Shipping at Frontier</h2>
+            </div>
+
+            <div class="testimonials-slider" aria-live="polite">
+              <div class="testimonials-track" id="testimonialsTrack">
+
+                <!-- T1 -->
+                <article class="glass testimonial-card">
+                  <div class="test-stars" aria-label="5 stars">
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                  </div>
+                  <p class="test-body">We migrated 200 A100s worth of training jobs in a weekend. <strong>NovaCore's cluster provisioning is genuinely magical</strong> — what used to take our infra team days now happens before my coffee gets cold.</p>
+                  <div class="test-footer">
+                    <div class="test-avatar">AS</div>
+                    <div>
+                      <div class="test-name">Amir Soleimani</div>
+                      <div class="test-role">Head of ML Infrastructure · Synthetix Labs</div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- T2 -->
+                <article class="glass testimonial-card">
+                  <div class="test-stars" aria-label="5 stars">
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#7b5cff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#7b5cff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#7b5cff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#7b5cff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#7b5cff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                  </div>
+                  <p class="test-body">The 0.5ms latency claim is real. <strong>Our real-time voice AI product went from 220ms to under 30ms end-to-end</strong> after switching inference to NovaCore edge endpoints. Users noticed immediately.</p>
+                  <div class="test-footer">
+                    <div class="test-avatar" style="background:linear-gradient(135deg,#7b5cff,#00e5ff)">JK</div>
+                    <div>
+                      <div class="test-name">Jana Kowalski</div>
+                      <div class="test-role">CTO · VoiceFlow AI</div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- T3 -->
+                <article class="glass testimonial-card">
+                  <div class="test-stars" aria-label="5 stars">
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                  </div>
+                  <p class="test-body">Security was our biggest blocker for cloud GPUs. <strong>SOC 2 Type II, HIPAA-ready, hardware enclaves, and our legal team approved in 2 weeks.</strong> No other provider came close.</p>
+                  <div class="test-footer">
+                    <div class="test-avatar" style="background:linear-gradient(135deg,#00e5ff,#7b5cff)">MC</div>
+                    <div>
+                      <div class="test-name">Marcus Chen</div>
+                      <div class="test-role">VP Engineering · MedCore AI</div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- T4 -->
+                <article class="glass testimonial-card">
+                  <div class="test-stars" aria-label="5 stars">
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#7b5cff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#7b5cff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#7b5cff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#7b5cff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#7b5cff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                  </div>
+                  <p class="test-body">Switched from a big-cloud competitor and <strong>cut our monthly GPU bill by 38% while tripling our cluster capacity.</strong> The API is so clean our engineers actually enjoy writing infra code now.</p>
+                  <div class="test-footer">
+                    <div class="test-avatar" style="background:linear-gradient(135deg,#ff6b6b,#7b5cff)">RP</div>
+                    <div>
+                      <div class="test-name">Riya Patel</div>
+                      <div class="test-role">Director of Engineering · Quantum Vision</div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- T5 -->
+                <article class="glass testimonial-card">
+                  <div class="test-stars" aria-label="5 stars">
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                    <svg class="star-icon" viewBox="0 0 14 14" fill="#00e5ff" aria-hidden="true"><path d="M7 0l1.6 4.9H14L9.7 7.9l1.6 4.9L7 10 2.7 12.8l1.6-4.9L0 4.9h5.4z"/></svg>
+                  </div>
+                  <p class="test-body">The Grafana integration was zero config. <strong>We had full-stack GPU observability running in production within an hour.</strong> That kind of polish tells you a lot about a company's engineering culture.</p>
+                  <div class="test-footer">
+                    <div class="test-avatar" style="background:linear-gradient(135deg,#00e5ff,#00b8cc)">TW</div>
+                    <div>
+                      <div class="test-name">Tom Wren</div>
+                      <div class="test-role">Principal SRE · DeepDeploy</div>
+                    </div>
+                  </div>
+                </article>
+
+              </div><!-- /.testimonials-track -->
+            </div><!-- /.testimonials-slider -->
+
+            <!-- Slider Controls -->
+            <div class="slider-controls" role="group" aria-label="Testimonial navigation">
+              <button class="slider-btn" id="sliderPrev" aria-label="Previous testimonials">←</button>
+              <div class="slider-dots" id="sliderDots" role="tablist"></div>
+              <button class="slider-btn" id="sliderNext" aria-label="Next testimonials">→</button>
+            </div>
+
+          </div>
+        </div>
+      </section><!-- /#testimonials -->
+
+      <div class="divider"></div>
+
+      <!-- ══════════════════════════════════════
+           FAQ ACCORDION
+           ══════════════════════════════════════ -->
+      <section id="faq" class="section" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-inner">
+
+            <div class="section-header center reveal">
+              <span class="tag">FAQ</span>
+              <h2 id="faq-title" class="heading-lg">Common Questions</h2>
+              <p class="body-lg" style="text-align:center;max-width:440px;">Everything you need to know before you start building.</p>
+            </div>
+
+            <div class="faq-list" role="list">
+
+              <div class="faq-item reveal" data-delay="0" role="listitem">
+                <button class="faq-question" aria-expanded="false">
+                  <span class="faq-question-text">How quickly can I spin up a GPU cluster?</span>
+                  <span class="faq-icon-btn" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                  <p class="faq-answer-inner">Most clusters — from a single H100 to 512-GPU configurations — provision in under 90 seconds. Larger clusters (1,000+ GPUs) may take 3–5 minutes depending on region availability. Our dashboard shows real-time provisioning status with an estimated completion time.</p>
+                </div>
+              </div>
+
+              <div class="faq-item reveal" data-delay="0.05" role="listitem">
+                <button class="faq-question" aria-expanded="false">
+                  <span class="faq-question-text">What GPU types are available?</span>
+                  <span class="faq-icon-btn" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                  <p class="faq-answer-inner">We offer NVIDIA H100 SXM5 (80GB), A100 SXM4 (80GB &amp; 40GB), L40S (48GB), and A10G (24GB) GPUs. AMD MI300X is available in select regions as a beta. Our hardware lineup is updated as new silicon becomes available — H200 availability is planned for Q3 2025.</p>
+                </div>
+              </div>
+
+              <div class="faq-item reveal" data-delay="0.10" role="listitem">
+                <button class="faq-question" aria-expanded="false">
+                  <span class="faq-question-text">Is there a minimum spend or long-term contract?</span>
+                  <span class="faq-icon-btn" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                  <p class="faq-answer-inner">No minimums and no upfront contracts for on-demand clusters. You pay only for what you use, billed per second. Enterprise agreements with committed-use discounts (up to 60%) are available for teams with predictable workloads — contact our sales team to learn more.</p>
+                </div>
+              </div>
+
+              <div class="faq-item reveal" data-delay="0.15" role="listitem">
+                <button class="faq-question" aria-expanded="false">
+                  <span class="faq-question-text">How does inter-GPU networking work?</span>
+                  <span class="faq-icon-btn" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                  <p class="faq-answer-inner">Within a node, GPUs are connected via NVLink 4.0 (up to 900 GB/s). Across nodes, we use InfiniBand NDR 400G with a non-blocking fat-tree topology ensuring full bisectional bandwidth at any scale. This means your distributed training jobs see near-linear scaling with zero bandwidth cliffs.</p>
+                </div>
+              </div>
+
+              <div class="faq-item reveal" data-delay="0.20" role="listitem">
+                <button class="faq-question" aria-expanded="false">
+                  <span class="faq-question-text">How does NovaCore handle compliance for regulated industries?</span>
+                  <span class="faq-icon-btn" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                  <p class="faq-answer-inner">NovaCore is SOC 2 Type II certified and HIPAA-eligible. We provide Business Associate Agreements (BAA), DPAs for GDPR, and FedRAMP-equivalent controls. All data is encrypted at rest (AES-256) and in transit (TLS 1.3). Audit logs are immutable and fully exportable to your SIEM.</p>
+                </div>
+              </div>
+
+              <div class="faq-item reveal" data-delay="0.25" role="listitem">
+                <button class="faq-question" aria-expanded="false">
+                  <span class="faq-question-text">Can I bring my own Docker images and custom model weights?</span>
+                  <span class="faq-icon-btn" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region">
+                  <p class="faq-answer-inner">Absolutely. Pull any container image from our private registry, Docker Hub, GitHub Container Registry, or NVIDIA NGC. We support all major ML frameworks — PyTorch, JAX, TensorFlow, vLLM, and Triton. Custom CUDA environments, driver versions, and proprietary model weights are fully supported with no restrictions.</p>
+                </div>
+              </div>
+
+            </div><!-- /.faq-list -->
+          </div>
+        </div>
+      </section><!-- /#faq -->
+
+      <div class="divider"></div>
+
+      <!-- ══════════════════════════════════════
+           CTA SECTION
+           ══════════════════════════════════════ -->
+      <section id="cta" class="section" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="section-inner">
+            <span class="tag reveal">Ready to Ship?</span>
+            <h2 id="cta-title" class="heading-lg cta-title reveal">
+              Start Building<br/><span class="text-gradient">Today</span>
+            </h2>
+            <p class="body-lg cta-sub reveal">Join hundreds of AI teams shipping faster with NovaCore's GPU cloud. No lock-in. No minimums. Pure compute.</p>
+            <div class="cta-actions reveal">
+              <a href="#pricing" class="btn btn-primary btn-lg">Start Building <span class="arrow">→</span></a>
+              <a href="#" class="btn btn-ghost btn-lg">Schedule a Demo</a>
+            </div>
+            <p class="cta-note reveal">No credit card required &nbsp;·&nbsp; $200 free compute credit &nbsp;·&nbsp; <a href="#">Talk to sales</a></p>
+          </div>
+        </div>
+      </section><!-- /#cta -->
+
+    </main>
+
+    <!-- ══════════════════════════════════════
+         FOOTER
+         ══════════════════════════════════════ -->
+    <footer role="contentinfo">
+      <div class="footer-main">
+
+        <!-- Brand column -->
+        <div class="footer-brand">
+          <a href="#hero" class="footer-logo">NovaCore AI</a>
+          <p class="footer-tagline">Scalable GPU infrastructure for the world's most ambitious AI teams.</p>
+          <div class="footer-socials" aria-label="Social links">
+            <a href="#" class="footer-social" aria-label="Twitter/X">𝕏</a>
+            <a href="#" class="footer-social" aria-label="GitHub">⌥</a>
+            <a href="#" class="footer-social" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer-social" aria-label="Discord">◈</a>
+          </div>
+        </div>
+
+        <!-- Link columns -->
+        <div class="footer-col">
+          <span class="footer-col-title">Platform</span>
+          <ul class="footer-col-links">
+            <li><a href="#">GPU Clusters</a></li>
+            <li><a href="#">Inference API</a></li>
+            <li><a href="#">Edge Network</a></li>
+            <li><a href="#">Storage</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col-title">Developers</span>
+          <ul class="footer-col-links">
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">API Reference</a></li>
+            <li><a href="#">SDK &amp; CLI</a></li>
+            <li><a href="#">Terraform</a></li>
+            <li><a href="#">Changelog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col-title">Company</span>
+          <ul class="footer-col-links">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-col-title">Resources</span>
+          <ul class="footer-col-links">
+            <li><a href="#">Status Page</a></li>
+            <li><a href="#">SLA</a></li>
+            <li><a href="#">Trust Center</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Partners</a></li>
+          </ul>
+        </div>
+
+      </div><!-- /.footer-main -->
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 NovaCore AI, Inc. All rights reserved.</span>
+        <nav class="footer-legal" aria-label="Legal links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Accessibility</a>
+        </nav>
+      </div>
+
+    </footer>
+
+  </div><!-- /#page -->
+
+  <!-- ╔══════════════════════════════════════════╗
+       ║  JAVASCRIPT                              ║
+       ╚══════════════════════════════════════════╝ -->
+  <script>
+  /* ─────────────────────────────────────────────────────────
+     LOADER — Fake progress counter + Spline load detection
+     ───────────────────────────────────────────────────────── */
+  (function () {
+    const loaderEl   = document.getElementById('loader');
+    const fillEl     = document.getElementById('loaderFill');
+    const pctEl      = document.getElementById('loaderPct');
+    const splineEl   = document.getElementById('splineViewer');
+
+    let pct          = 0;
+    let splineLoaded = false;
+    let tickDone     = false;
+
+    /* Simulate loading progress to 90% */
+    const ticker = setInterval(() => {
+      pct = Math.min(pct + Math.random() * 5, 90);
+      fillEl.style.width = pct.toFixed(0) + '%';
+      pctEl.textContent  = pct.toFixed(0) + '%';
+      if (pct >= 90) { clearInterval(ticker); tickDone = true; tryFinish(); }
+    }, 70);
+
+    function tryFinish() {
+      if (!tickDone || !splineLoaded) return;
+      fillEl.style.width = '100%';
+      pctEl.textContent  = '100%';
+      setTimeout(() => loaderEl.classList.add('hidden'), 500);
+    }
+
+    /* Listen for Spline's load event */
+    splineEl.addEventListener('load', () => { splineLoaded = true; tryFinish(); });
+
+    /* Hard fallback — always dismiss after 6 seconds */
+    setTimeout(() => { splineLoaded = true; tryFinish(); }, 6000);
+  })();
+
+  /* ─────────────────────────────────────────────────────────
+     CUSTOM CURSOR  (skipped on touch devices)
+     ───────────────────────────────────────────────────────── */
+  (function () {
+    if (window.matchMedia('(hover: none)').matches) return; // touch device
+
+    const dot  = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0; // mouse position
+    let rx = 0, ry = 0; // ring position (lerped)
+
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+    (function animateCursor() {
+      // Dot: instant
+      dot.style.left = mx + 'px';
+      dot.style.top  = my + 'px';
+      // Ring: lerped for trailing effect
+      rx += (mx - rx) * 0.14;
+      ry += (my - ry) * 0.14;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    })();
+  })();
+
+  /* ─────────────────────────────────────────────────────────
+     CARD MOUSE-GLOW  (CSS custom property for radial center)
+     ───────────────────────────────────────────────────────── */
+  document.querySelectorAll('.glass').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((e.clientX - r.left)  / r.width  * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', ((e.clientY - r.top)   / r.height * 100).toFixed(1) + '%');
+    });
+  });
+
+  /* ─────────────────────────────────────────────────────────
+     NAVIGATION — scroll state + hamburger + smooth anchors
+     ───────────────────────────────────────────────────────── */
+  const navEl      = document.getElementById('nav');
+  const hamburger  = document.getElementById('hamburger');
+  const mobileNav  = document.getElementById('mobileNav');
+
+  /* Scrolled class for denser nav */
+  window.addEventListener('scroll', () => {
+    navEl.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* Mobile hamburger toggle */
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    mobileNav.setAttribute('aria-hidden', !isOpen);
+  });
+
+  function closeMobileNav() {
+    mobileNav.classList.remove('open');
+    hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+    mobileNav.setAttribute('aria-hidden', 'true');
+  }
+
+  /* Smooth anchor scroll — GSAP takes over once registered */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
+      if (!href || href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      /* Use GSAP if available, else native */
+      if (window.gsap && window.ScrollToPlugin) {
+        gsap.to(window, { scrollTo: { y: target, offsetY: 78 }, duration: 1.1, ease: 'power3.inOut' });
+      } else {
+        const offset = target.getBoundingClientRect().top + window.scrollY - 78;
+        window.scrollTo({ top: offset, behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* ─────────────────────────────────────────────────────────
+     FAQ ACCORDION
+     ───────────────────────────────────────────────────────── */
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn   = item.querySelector('.faq-question');
+    const panel = item.querySelector('.faq-answer');
+    const inner = item.querySelector('.faq-answer-inner');
+
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+
+      /* Close all other open items */
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.faq-answer').style.maxHeight = '0';
+        o.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+
+      /* Toggle current */
+      if (!isOpen) {
+        item.classList.add('open');
+        panel.style.maxHeight = (inner.scrollHeight + 30) + 'px';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ─────────────────────────────────────────────────────────
+     PRICING TOGGLE  (Monthly ↔ Yearly)
+     ───────────────────────────────────────────────────────── */
+  (function () {
+    const toggleTrack  = document.getElementById('billingToggle');
+    const labelMonthly = document.getElementById('label-monthly');
+    const labelYearly  = document.getElementById('label-yearly');
+    const monthlyPrices = document.querySelectorAll('.price-monthly');
+    const yearlyPrices  = document.querySelectorAll('.price-yearly');
+
+    let yearly = false;
+
+    function setYearly(val) {
+      yearly = val;
+      toggleTrack.classList.toggle('yearly', yearly);
+      toggleTrack.setAttribute('aria-checked', yearly);
+
+      labelMonthly.classList.toggle('active', !yearly);
+      labelYearly.classList.toggle('active', yearly);
+
+      /* Swap visible prices */
+      monthlyPrices.forEach(el => { el.style.display = yearly ? 'none' : ''; });
+      yearlyPrices.forEach(el  => { el.style.display = yearly ? '' : 'none'; });
+    }
+
+    toggleTrack.addEventListener('click', () => setYearly(!yearly));
+
+    /* Keyboard accessibility */
+    toggleTrack.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setYearly(!yearly); }
+    });
+  })();
+
+  /* ─────────────────────────────────────────────────────────
+     TESTIMONIALS SLIDER
+     ───────────────────────────────────────────────────────── */
+  (function () {
+    const track     = document.getElementById('testimonialsTrack');
+    const cards     = track.querySelectorAll('.testimonial-card');
+    const prevBtn   = document.getElementById('sliderPrev');
+    const nextBtn   = document.getElementById('sliderNext');
+    const dotsWrap  = document.getElementById('sliderDots');
+
+    /* Number of cards visible at once depends on viewport */
+    function getVisible() {
+      if (window.innerWidth < 768)  return 1;
+      if (window.innerWidth < 1024) return 2;
+      return 3;
+    }
+
+    let currentIndex = 0;
+    const totalCards  = cards.length;
+
+    /* Build dots */
+    function buildDots() {
+      dotsWrap.innerHTML = '';
+      const pages = Math.ceil(totalCards / getVisible());
+      for (let i = 0; i < pages; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', `Page ${i + 1}`);
+        dot.addEventListener('click', () => goTo(i * getVisible()));
+        dotsWrap.appendChild(dot);
+      }
+    }
+
+    function updateDots() {
+      const activePage = Math.floor(currentIndex / getVisible());
+      dotsWrap.querySelectorAll('.slider-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === activePage);
+      });
+    }
+
+    function goTo(index) {
+      const visible   = getVisible();
+      const maxIndex  = Math.max(0, totalCards - visible);
+      currentIndex    = Math.max(0, Math.min(index, maxIndex));
+
+      /* Calculate card width + gap */
+      const cardW = cards[0].offsetWidth;
+      const gap   = 20;
+      track.style.transform = `translateX(-${currentIndex * (cardW + gap)}px)`;
+      updateDots();
+    }
+
+    prevBtn.addEventListener('click', () => goTo(currentIndex - getVisible()));
+    nextBtn.addEventListener('click', () => goTo(currentIndex + getVisible()));
+
+    /* Rebuild on resize */
+    window.addEventListener('resize', () => { buildDots(); goTo(0); }, { passive: true });
+
+    buildDots();
+
+    /* Auto-advance every 5s */
+    let autoPlay = setInterval(() => {
+      const visible  = getVisible();
+      const maxIndex = Math.max(0, totalCards - visible);
+      goTo(currentIndex + visible > maxIndex ? 0 : currentIndex + visible);
+    }, 5000);
+
+    /* Pause on hover */
+    track.parentElement.addEventListener('mouseenter', () => clearInterval(autoPlay));
+    track.parentElement.addEventListener('mouseleave', () => {
+      autoPlay = setInterval(() => {
+        const visible  = getVisible();
+        const maxIndex = Math.max(0, totalCards - visible);
+        goTo(currentIndex + visible > maxIndex ? 0 : currentIndex + visible);
+      }, 5000);
+    });
+
+    /* Touch / swipe support */
+    let touchStartX = 0;
+    track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend',   e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) goTo(diff > 0 ? currentIndex + getVisible() : currentIndex - getVisible());
+    });
+  })();
+
+  /* ─────────────────────────────────────────────────────────
+     GSAP SCROLL ANIMATIONS  (registered after scripts load)
+     ───────────────────────────────────────────────────────── */
+  window.addEventListener('load', function () {
+    if (typeof gsap === 'undefined') return;
+
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+    /* ── Hero entrance sequence ── */
+    const heroTL = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTL
+      .to('.hero-eyebrow',  { opacity: 1, filter: 'blur(0px)', duration: 0.9,  delay: 0.2 })
+      .to('.hero-title',    { opacity: 1, filter: 'blur(0px)', duration: 1.3          }, '-=0.65')
+      .to('.hero-sub',      { opacity: 1, filter: 'blur(0px)', duration: 1.0          }, '-=0.8')
+      .to('.hero-actions',  { opacity: 1, filter: 'blur(0px)', duration: 0.9          }, '-=0.7')
+      .to('.hero-trust',    { opacity: 1, filter: 'blur(0px)', duration: 0.9          }, '-=0.6')
+      .to('.scroll-indicator', { opacity: 1, duration: 0.7                            }, '-=0.2');
+
+    /* ── Hero parallax on scroll ── */
+    gsap.to('.hero-title', {
+      yPercent: -10, ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+    gsap.to('.hero-sub', {
+      yPercent: -5, ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+
+    /* ── Generic .reveal elements ── */
+    document.querySelectorAll('.reveal').forEach(el => {
+      const delay = parseFloat(el.dataset.delay || 0);
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 88%',
+        once: true,
+        onEnter: () => {
+          gsap.to(el, {
+            opacity: 1,
+            filter: 'blur(0px)',
+            y: 0,
+            duration: 1.15,
+            delay: delay,
+            ease: 'power3.out'
+          });
+        }
+      });
+    });
+
+    /* ── Nav hide on scroll down / show on scroll up ── */
+    let lastScroll = 0;
+    ScrollTrigger.create({
+      start: 'top -120',
+      end: 99999,
+      onUpdate: self => {
+        const curr = window.scrollY;
+        if (curr > lastScroll + 10 && curr > 300) {
+          gsap.to(navEl, { yPercent: -100, duration: 0.35, ease: 'power2.in', overwrite: true });
+        } else if (curr < lastScroll - 5) {
+          gsap.to(navEl, { yPercent: 0, duration: 0.45, ease: 'power2.out', overwrite: true });
+        }
+        lastScroll = curr;
+      }
+    });
+
+  }); // end window.load
+  </script>
+
+</body>
+</html>
